@@ -1,4 +1,4 @@
-**Endpoint:** `http://localhost:9001/createReceiver`
+**Endpoint:** `http://localhost:3001/dash-payment-service/createReceiver`
 
 **Method:** `POST`
 
@@ -9,7 +9,7 @@
         "amount": 100.07,
         "email": "sean@node40.com",
         "description": "3 Month Subscription",
-        "callbackUrl": "http://localhost:9001/cb"
+        "callbackUrl": "http://localhost:3001/dash-payment-service/cb"
     }
 
 ### Response - Success
@@ -39,5 +39,5 @@ Run the following command from a terminal to test this endpoint.
         "amount": 20.10,
         "email": "foo@node40.com",
         "description": "3 Month Subscription",
-        "callbackUrl": "http://localhost:9001/cb"
-    }' "http://localhost:9001/createReceiver"
+        "callbackUrl": "http://localhost:3001/dash-payment-service/cb"
+    }' "http://localhost:3001/dash-payment-service/createReceiver"
