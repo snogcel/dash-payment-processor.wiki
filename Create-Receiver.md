@@ -47,7 +47,7 @@ Run the following command from a terminal to test this endpoint.
 
 Setting a callbackUrl of `http://localhost:3001/dash-payment-service/cb` the payment-service will publish an event through socket.io when a callback is performed.
 
-An example of this approach can be found [here](https://github.com/snogcel/dash-payment-service/blob/master/resources/test.html).
+This approach is intended to facilitate testing and development, an example can be found [here](https://github.com/snogcel/dash-payment-service/blob/master/resources/test.html).
 
     <html>
     <body>
