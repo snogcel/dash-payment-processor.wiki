@@ -16,6 +16,7 @@ When a payment is made to a deposit address on the Dash network, the callback UR
         "created_date": "2016-08-04T16:33:22.000Z",
         "description": "3 months",
         "payment_received_amount_duffs": 1068274854,
-        "payment_date": "2016-08-04T16:34:47.421Z"
+        "payment_date": "2016-08-04T16:34:47.421Z",
+        "txlock": false
      }
 
