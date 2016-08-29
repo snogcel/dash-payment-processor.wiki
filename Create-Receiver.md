@@ -41,3 +41,17 @@ Run the following command from a terminal to test this endpoint.
         "description": "3 Month Subscription",
         "callbackUrl": "http://localhost:3001/dash-payment-service/cb"
     }' "http://localhost:3001/dash-payment-service/createReceiver"
+
+
+## Test with WebSockets
+
+When a receiver is configured with a callbackUrl of `http://localhost:3001/dash-payment-service/cb` it will publish an event in the "dps" room.
+
+
+    curl -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache" -d '{
+        "currency": "USD",
+        "amount": 20.10,
+        "email": "foo@node40.com",
+        "description": "3 Month Subscription",
+        "callbackUrl": "http://localhost:3001/dash-payment-service/cb"
+    }' "http://localhost:3001/dash-payment-service/createReceiver"
