@@ -47,6 +47,28 @@ Run the following command from a terminal to test this endpoint.
 
 When a receiver is configured with a callbackUrl of `http://localhost:3001/dash-payment-service/cb` it will publish an event in the "dps" room.
 
+    <html>
+    <body>
+      <script src="http://<insight-server>:<port>/socket.io/socket.io.js"></script>
+      <script>
+        eventToListenTo = 'tx'
+        room = 'inv'
+    
+        var socket = io("http://<insight-server>:<port>/");
+        socket.on('connect', function() {
+          // Join the room.
+          socket.emit('subscribe', room);
+        })
+        socket.on(eventToListenTo, function(data) {
+          if (data.txlock) {
+            console.log("New InstantSend transaction received: " + data.txid)
+          } else {
+            console.log("New transaction received: " + data.txid)
+          }
+        })
+      </script>
+    </body>
+    </html>
 
     curl -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache" -d '{
         "currency": "USD",
