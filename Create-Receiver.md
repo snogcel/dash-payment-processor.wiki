@@ -43,16 +43,16 @@ Run the following command from a terminal to test this endpoint.
     }' "http://localhost:3001/dash-payment-service/createReceiver"
 
 
-## Test with WebSockets
+## Test with Socket.io
 
-When a receiver is configured with a callbackUrl of `http://localhost:3001/dash-payment-service/cb` it will publish an event in the "dps" room.
+When a receiver is configured with a callbackUrl of `http://localhost:3001/dash-payment-service/cb` the payment-service will publish an event through socket.io.
 
     <html>
     <body>
       <script src="http://<insight-server>:<port>/socket.io/socket.io.js"></script>
       <script>
-        eventToListenTo = 'tx'
-        room = 'inv'
+        eventToListenTo = 'callback'
+        room = 'dps'
     
         var socket = io("http://<insight-server>:<port>/");
         socket.on('connect', function() {
@@ -60,20 +60,8 @@ When a receiver is configured with a callbackUrl of `http://localhost:3001/dash-
           socket.emit('subscribe', room);
         })
         socket.on(eventToListenTo, function(data) {
-          if (data.txlock) {
-            console.log("New InstantSend transaction received: " + data.txid)
-          } else {
-            console.log("New transaction received: " + data.txid)
-          }
+          console.log(data);
         })
       </script>
     </body>
     </html>
-
-    curl -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache" -d '{
-        "currency": "USD",
-        "amount": 20.10,
-        "email": "foo@node40.com",
-        "description": "3 Month Subscription",
-        "callbackUrl": "http://localhost:3001/dash-payment-service/cb"
-    }' "http://localhost:3001/dash-payment-service/createReceiver"
