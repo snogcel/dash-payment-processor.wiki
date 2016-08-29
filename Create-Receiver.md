@@ -45,7 +45,7 @@ Run the following command from a terminal to test this endpoint.
 
 ## Test with Socket.io
 
-When a receiver is configured with a callbackUrl of `http://localhost:3001/dash-payment-service/cb` the payment-service will publish an event through socket.io.
+Setting a callbackUrl of `http://localhost:3001/dash-payment-service/cb` the payment-service will publish an event through socket.io when a callback is performed.
 
     <html>
     <body>
