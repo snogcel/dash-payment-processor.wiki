@@ -7,7 +7,7 @@
     {
         "currency": "USD",
         "amount": 100.07,
-        "email": "sean@node40.com",
+        "username": "user@example.com",
         "description": "3 Month Subscription",
         "callbackUrl": "http://localhost:3001/dash-payment-service/cb"
     }
@@ -15,7 +15,7 @@
 ### Response - Success
     {
       "receiver_id": "1pESOVdm4vVZ2k9IDwV6ULhi9Ye5zdOF",
-      "username": "sean@node40.com",
+      "username": "user@example.com",
       "dash_payment_address": "yQEbCiYpAAszbU1FngfdAcyVA2GaLvYqMa",
       "amount_fiat": 100.07,
       "type_fiat": "USD",
@@ -26,7 +26,7 @@
 
 The `receiver_id` is used by the client to match a payments received to a payment request.
 
-The `amount_duffs` value is the calculated duffs needed to satisfy payment. Multiple by 100000000 (1 followed by eight zeros) for the Dash equivelent.
+The `amount_duffs` value is the calculated duffs needed to satisfy payment. Multiple by 100000000 (1 followed by eight zeros) for the Dash equivalent.
 
 The `base_fiat` value is the  value of 1 Dash in the supplied `type_fiat`. In the example above, 1 Dash was valued at USD 9.50 at the time of the request. 
 
@@ -37,7 +37,7 @@ Run the following command from a terminal to test this endpoint.
     curl -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache" -d '{
         "currency": "USD",
         "amount": 20.10,
-        "email": "foo@node40.com",
+        "username": "user@example.com",
         "description": "3 Month Subscription",
         "callbackUrl": "http://localhost:3001/dash-payment-service/cb"
     }' "http://localhost:3001/dash-payment-service/createReceiver"
