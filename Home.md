@@ -40,7 +40,7 @@ On startup, the application Bootstraps itself by executing the following operati
 1. Insight is called for each pending payment identified. If any matches are found, the database and cache are updated with the latest balances. If a payment is made in full, the callback URL is invoked.
 
 ## Request to Create a Receiver
-A *receiver* represents a payment for something. It may or may  not ever be paid. It consists of various pieces of data needed to process the payment if a payment is ever actually detected on the blockchain. See [Create Receiver](https://github.com/node40sean/dash-payment-gateway/wiki/Create-Receiver) for for information on this operation.
+A *receiver* represents a payment for something. It may or may  not ever be paid. It consists of various pieces of data needed to process the payment if a payment is ever actually detected on the blockchain. See [Create Receiver](https://github.com/snogcel/dash-payment-gateway/wiki/Create-Receiver) for for information on this operation.
 
 ## Payments and Partial Payments
 There are two situations in which a payment is identified.
