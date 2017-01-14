@@ -1,4 +1,4 @@
-Welcome to the dash-payment-gateway wiki!
+Welcome to the dash-payment-processor wiki!
 
 # How it Works
 
