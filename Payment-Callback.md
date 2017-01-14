@@ -7,7 +7,7 @@ When a payment is made to a deposit address on the Dash network, the callback UR
 ### Body (Sample)
      {
         "receiver_id": "1pESOVdm4vVZ2k9IDwV6ULhi9Ye5zdOF",
-        "username": "sean@node40.com",
+        "username": "user@example.com",
         "dash_payment_address": "yQEbCiYpAAszbU1FngfdAcyVA2GaLvYqMa",
         "amount_fiat": 100.07,
         "type_fiat": "USD",
