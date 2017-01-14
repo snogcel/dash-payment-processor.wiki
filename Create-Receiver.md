@@ -1,4 +1,4 @@
-**Endpoint:** `http://localhost:3001/dash-payment-service/createReceiver`
+**Endpoint:** `http://localhost:3001/dash-payment-processor/createReceiver`
 
 **Method:** `POST`
 
@@ -9,7 +9,7 @@
         "amount": 100.07,
         "username": "user@example.com",
         "description": "3 Month Subscription",
-        "callbackUrl": "http://localhost:3001/dash-payment-service/cb"
+        "callbackUrl": "http://localhost:3001/dash-payment-processor/cb"
     }
 
 ### Response - Success
@@ -39,15 +39,15 @@ Run the following command from a terminal to test this endpoint.
         "amount": 20.10,
         "username": "user@example.com",
         "description": "3 Month Subscription",
-        "callbackUrl": "http://localhost:3001/dash-payment-service/cb"
-    }' "http://localhost:3001/dash-payment-service/createReceiver"
+        "callbackUrl": "http://localhost:3001/dash-payment-processor/cb"
+    }' "http://localhost:3001/dash-payment-processor/createReceiver"
 
 
 ## Test with Socket.io
 
-Setting a callbackUrl of `http://localhost:3001/dash-payment-service/cb` the payment-service will publish an event through socket.io when a callback is performed.
+Setting a callbackUrl of `http://localhost:3001/dash-payment-processor/cb` the payment processor will publish an event through socket.io when a callback is performed.
 
-This approach is intended to facilitate testing and development, an example can be found [here](https://github.com/snogcel/dash-payment-service/blob/master/resources/test.html).
+This approach is intended to facilitate testing and development, an example can be found [here](https://github.com/snogcel/dash-payment-processor/blob/master/resources/test.html).
 
     <html>
     <body>
